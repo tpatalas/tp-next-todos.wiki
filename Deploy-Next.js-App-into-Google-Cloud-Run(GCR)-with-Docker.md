@@ -42,6 +42,20 @@ FROM node:18-alpine AS deps
 FROM --platform=linux/amd64 node:18-alpine AS deps
 ```
 
+- enable `buildx`
+
+> `buildx` enables to build image for other architecture such as amd64
+>
+> More Info: [How to install and enable buildx](https://docs.docker.com/build/install-buildx/)
+
+```bash
+# if using Docker Deskop set true on experimental
+...
+},
+  "experimental": true,
+...
+```
+
 ## Configure port setting
 
 1. Go to your next.js app
@@ -124,6 +138,22 @@ docker tag tp-next-todos gcr.io/this-is-my-project-ID/tp-next-todos:latest
 
 ```bash
 gcloud auth configure-docker
+```
+
+[optional] Credential Error
+
+> unauthorized: You don't have the needed permissions to perform this operation, and you may have invalid credentials. To authenticate your request, follow the steps in: <https://cloud.google.com/container-registry/docs/advanced-authentication>
+
+```bash
+# login to Google Cloud Platform
+gcloud auth login
+```
+
+```bash
+# chnage project ID if necssary
+gcloud config set project [PROJECT_ID]
+# check the current project ID
+gcloud config get-value project
 ```
 
 3. Push the docker image to Google Container Registry (GCR)
