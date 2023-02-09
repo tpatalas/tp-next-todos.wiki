@@ -1,10 +1,11 @@
+# Deploy Next.js App into Google Cloud Run(GCR) with Docker
 
 ## Table of Contents
 
 <!-- vim-markdown-toc GFM -->
 
 - [Before start](#before-start)
-- [Configure Port Setting](#configure-port-setting)
+- [Configure port setting](#configure-port-setting)
 - [Setup Google Cloud SDK with Brew](#setup-google-cloud-sdk-with-brew)
 - [Build Docker locally](#build-docker-locally)
 - [Get Google Cloud Platform's project ID](#get-google-cloud-platforms-project-id)
@@ -42,7 +43,7 @@ FROM node:18-alpine AS deps
 FROM --platform=linux/amd64 node:18-alpine AS deps
 ```
 
-## Configure Port Setting
+## Configure port setting
 
 1. Go to your next.js app
 2. go to `package.json`
