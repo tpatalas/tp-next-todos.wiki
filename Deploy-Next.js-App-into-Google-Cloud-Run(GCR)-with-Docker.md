@@ -1,4 +1,3 @@
-# Deploy Next.js App into Google Cloud Run(GCR) with Docker
 
 ## Table of Contents
 
