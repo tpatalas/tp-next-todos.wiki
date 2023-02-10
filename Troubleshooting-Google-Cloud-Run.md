@@ -28,20 +28,20 @@ Google Cloud Run is unable to connect to MongoDB.
 
 #### Causes
 
-MongoDB Atalas does not allow the Network Access to the database. The CloudRun
+MongoDB Atlas does not allow the Network Access to the database. The CloudRun
 as serverless service does not have static IP address, but only dynamic IP
 address unless static IP is assigned through another Load Balancing or VPC
 Connector.
 
 #### Solution
 
-_VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on MongoDB Atalas_
+_VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on MongoDB Atlas_
 
 > VPC peering in MongoDB Atlas is a feature that allows you to connect Virtual Private Cloud (VPC) within a single Region. This allows you to securely and privately access your MongoDB Atlas cluster from resources within another VPC.
 
 **Initiate Peering in MongoDB Atlas**
 
-1. Login to [MongoDB Atalas web console](https://account.mongodb.com/account/login).
+1. Login to [MongoDB Atlas web console](https://account.mongodb.com/account/login).
 2. Navigate to the Security tab and click on the `Network Access` option on the
    left panel.
 3. Click `Peering` tab and click `ADD PEERING CONNECTION` in the top-left corner.
@@ -49,7 +49,7 @@ _VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on
 5. Add `Project ID`, which is found on the Google Cloud Console.
 6. Add VPC Name of Google Cloud Console, which is found on the `GCP` > `VPC
 network` > `VPC networks`. The default name of VPC Name is `default`.
-7. The current Atalas CIDR is autofilled, but it is likely `192.168.0.0/16`.
+7. The current Atlas CIDR is autofilled, but it is likely `192.168.0.0/16`.
    Then, Click `initiate Peering`.
 8. You may wait or comeback to copy and save the `Atlas GCP Project ID`, `Atlas VPC
 Name`, and `Atlas CIDR` for next steps.
