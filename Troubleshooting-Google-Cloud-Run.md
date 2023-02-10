@@ -1,4 +1,26 @@
 
+<!-- vim-markdown-toc GFM -->
+
+- [Connection issue with MongoDB Atlas (Dedicated Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-dedicated-tier-and-google-cloud-run)
+  - [Issue](#issue)
+  - [Causes](#causes)
+  - [Solution](#solution)
+    - [VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on MongoDB Atalas](#vpc-peering-between-google-cloud-platform-and-mongodb-atlas-and-whitelist-ip-on-mongodb-atalas)
+      - [1. Initiate Peering in MongoDB Atlas](#1-initiate-peering-in-mongodb-atlas)
+      - [2. Initiate Peering in Google Cloud Platform](#2-initiate-peering-in-google-cloud-platform)
+      - [3. Whitelist Private IP ranges](#3-whitelist-private-ip-ranges)
+- [Connection issue with MongoDB Atlas (Serverless Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-serverless-tier-and-google-cloud-run)
+  - [Issue](#issue-1)
+  - [Cause](#cause)
+  - [Solution](#solution-1)
+    - [Assign Static IP to CloudRun](#assign-static-ip-to-cloudrun)
+      - [1. Create a subnetwork](#1-create-a-subnetwork)
+      - [2. Create a Serverless VPC Access connector](#2-create-a-serverless-vpc-access-connector)
+      - [3. Configuring network address translation (NAT)](#3-configuring-network-address-translation-nat)
+      - [4. Routing Cloud Run traffic through VPC network](#4-routing-cloud-run-traffic-through-vpc-network)
+
+<!-- vim-markdown-toc -->
+
 ## Connection issue with MongoDB Atlas (Dedicated Tier) and Google Cloud Run
 
 > This only works for `Dedicated Tier plans` and `free tier` or `shared tier` may add
@@ -86,7 +108,7 @@ must be assigned to CloudRun through VPC connector.
 
 ##### Assign Static IP to CloudRun
 
-1. Create a subnetwork
+###### 1. Create a subnetwork
 
 ```bash
 #gcloud compute networks subnets create SUBNET_NAME \
@@ -95,7 +117,7 @@ gcloud compute networks subnets create example-subnet \
 --range=10.124.0.0/28 --network=default --region=us-central1
 ```
 
-2. Create a Serverless VPC Access connector
+###### 2. Create a Serverless VPC Access connector
 
 ```bash
 # gcloud compute networks vpc-access connectors create CONNECTOR_NAME \
@@ -108,7 +130,7 @@ gcloud compute networks vpc-access connectors create example-connector \
   --subnet=example-subnet
 ```
 
-3. Configuring network address translation (NAT)
+###### 3. Configuring network address translation (NAT)
 
 - Create a new Cloud Router
 
@@ -143,7 +165,7 @@ gcloud compute routers nats create example-nat \
   --nat-external-ip-pool=example-ip-static
 ```
 
-4. Routing Cloud Run traffic through VPC network
+###### 4. Routing Cloud Run traffic through VPC network
 
 > IMAGE_URL can be found on the `Google Cloud Platform` > `Cloud Run`
 > click `service-name` > `REVISIONS` tab under `CONTAINERS` as `image URL`
