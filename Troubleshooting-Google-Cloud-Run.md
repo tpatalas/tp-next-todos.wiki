@@ -1,11 +1,10 @@
-
 <!-- vim-markdown-toc GFM -->
 
 - [Connection issue with MongoDB Atlas (Dedicated Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-dedicated-tier-and-google-cloud-run)
   - [Issue](#issue)
   - [Causes](#causes)
   - [Solution](#solution)
-- [Connection issue with MongoDB Atlas (Serverless Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-serverless-tier-and-google-cloud-run)
+- [Connection issue with MongoDB Atlas (Serverless Tier and Free/Shared Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-serverless-tier-and-freeshared-tier-and-google-cloud-run)
   - [Issue](#issue-1)
   - [Cause](#cause)
   - [Solution](#solution-1)
@@ -75,7 +74,9 @@ Name`, and `Atlas CIDR` for next steps.
 1. Go to `IP Access List` tab and click `ADD IP ADDRESS`.
 2. Add `10.128.0.0/9` IP Address ranges then `Confirm`.
 
-## Connection issue with MongoDB Atlas (Serverless Tier) and Google Cloud Run
+## Connection issue with MongoDB Atlas (Serverless Tier and Free/Shared Tier) and Google Cloud Run
+
+> Note: This method causes the cost besides to the Google Cloud Run
 
 #### Issue
 
