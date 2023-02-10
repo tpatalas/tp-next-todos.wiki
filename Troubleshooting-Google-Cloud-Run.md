@@ -5,19 +5,10 @@
   - [Issue](#issue)
   - [Causes](#causes)
   - [Solution](#solution)
-    - [VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on MongoDB Atalas](#vpc-peering-between-google-cloud-platform-and-mongodb-atlas-and-whitelist-ip-on-mongodb-atalas)
-      - [1. Initiate Peering in MongoDB Atlas](#1-initiate-peering-in-mongodb-atlas)
-      - [2. Initiate Peering in Google Cloud Platform](#2-initiate-peering-in-google-cloud-platform)
-      - [3. Whitelist Private IP ranges](#3-whitelist-private-ip-ranges)
 - [Connection issue with MongoDB Atlas (Serverless Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-serverless-tier-and-google-cloud-run)
   - [Issue](#issue-1)
   - [Cause](#cause)
   - [Solution](#solution-1)
-    - [Assign Static IP to CloudRun](#assign-static-ip-to-cloudrun)
-      - [1. Create a subnetwork](#1-create-a-subnetwork)
-      - [2. Create a Serverless VPC Access connector](#2-create-a-serverless-vpc-access-connector)
-      - [3. Configuring network address translation (NAT)](#3-configuring-network-address-translation-nat)
-      - [4. Routing Cloud Run traffic through VPC network](#4-routing-cloud-run-traffic-through-vpc-network)
 
 <!-- vim-markdown-toc -->
 
@@ -44,11 +35,11 @@ Connector.
 
 #### Solution
 
-##### VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on MongoDB Atalas
+_VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on MongoDB Atalas_
 
 > VPC peering in MongoDB Atlas is a feature that allows you to connect Virtual Private Cloud (VPC) within a single Region. This allows you to securely and privately access your MongoDB Atlas cluster from resources within another VPC.
 
-###### 1. Initiate Peering in MongoDB Atlas
+**Initiate Peering in MongoDB Atlas**
 
 1. Login to [MongoDB Atalas web console](https://account.mongodb.com/account/login).
 2. Navigate to the Security tab and click on the `Network Access` option on the
@@ -63,7 +54,7 @@ network` > `VPC networks`. The default name of VPC Name is `default`.
 8. You may wait or comeback to copy and save the `Atlas GCP Project ID`, `Atlas VPC
 Name`, and `Atlas CIDR` for next steps.
 
-###### 2. Initiate Peering in Google Cloud Platform
+**Initiate Peering in Google Cloud Platform**
 
 1. Go to [Google Cloud Console Network Peering](https://console.cloud.google.com/networking/peering) or `Google Cloud` > `VPC netowkr` > `VPC network peering`.
 2. Click `CREATE CONNECTION` > `CONTINUE`.
@@ -77,7 +68,7 @@ Name`, and `Atlas CIDR` for next steps.
    previous steps.
 8. Click `CREATE` and wait.
 
-###### 3. Whitelist Private IP ranges
+**Whitelist Private IP ranges**
 
 > GCP networks generated in auto-mode use a CIDR range of 10.128.0.0/9
 
@@ -106,9 +97,9 @@ access.
 As VPC peering only works on Dedicated tier plan on MongoDB Atlas, the static IP
 must be assigned to CloudRun through VPC connector.
 
-##### Assign Static IP to CloudRun
+**Assign Static IP to CloudRun**
 
-###### 1. Create a subnetwork
+1. Create a subnetwork
 
 ```bash
 #gcloud compute networks subnets create SUBNET_NAME \
@@ -117,7 +108,7 @@ gcloud compute networks subnets create example-subnet \
 --range=10.124.0.0/28 --network=default --region=us-central1
 ```
 
-###### 2. Create a Serverless VPC Access connector
+2. Create a Serverless VPC Access connector
 
 ```bash
 # gcloud compute networks vpc-access connectors create CONNECTOR_NAME \
@@ -130,7 +121,7 @@ gcloud compute networks vpc-access connectors create example-connector \
   --subnet=example-subnet
 ```
 
-###### 3. Configuring network address translation (NAT)
+3. Configuring network address translation (NAT)
 
 - Create a new Cloud Router
 
@@ -165,7 +156,7 @@ gcloud compute routers nats create example-nat \
   --nat-external-ip-pool=example-ip-static
 ```
 
-###### 4. Routing Cloud Run traffic through VPC network
+4. Routing Cloud Run traffic through VPC network
 
 > IMAGE_URL can be found on the `Google Cloud Platform` > `Cloud Run`
 > click `service-name` > `REVISIONS` tab under `CONTAINERS` as `image URL`
@@ -181,3 +172,10 @@ gcloud run deploy example-service-name \
    --region=us-central1 \
    --vpc-egress=all-traffic
 ```
+
+**Assign IP address to MongoDB Atlas**
+
+1. Go to [MongoDB Atlas](https://account.mongodb.com/account/login).
+2. Go to `Network Access` > `IP Access List` > Click `ADD IP ADDRESS`.
+3. Add IP address you have assigned from Google Cloud Platform, which can be
+   found under `VPC network` > `IP addresses`, and then click `Confirm`.
