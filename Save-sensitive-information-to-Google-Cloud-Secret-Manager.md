@@ -7,13 +7,13 @@
 
 <!-- vim-markdown-toc GFM -->
 
-- [How to create Secret Manager and add `.env.local` to Secret Manager](#how-to-create-secret-manager-and-add-envlocal-to-secret-manager)
+- [How to create Secret Manager and add secret value to Secret Manager](#how-to-create-secret-manager-and-add-secret-value-to-secret-manager)
 - [How to update secret during deploying to Google Cloud Run](#how-to-update-secret-during-deploying-to-google-cloud-run)
 - [How to delete the Secret from Secret Manager](#how-to-delete-the-secret-from-secret-manager)
 
 <!-- vim-markdown-toc -->
 
-## How to create Secret Manager and add `.env.local` to Secret Manager
+## How to create Secret Manager and add secret value to Secret Manager
 
 1. Open your project
 2. Create a secret to Secret Manager
