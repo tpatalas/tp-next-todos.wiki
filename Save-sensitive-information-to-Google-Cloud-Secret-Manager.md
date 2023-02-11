@@ -15,7 +15,7 @@
 
 ## How to create Secret Manager and add secret value to Secret Manager
 
-1. Open your project
+1. Go to your project
 2. Create a secret to Secret Manager
 
 ```bash
