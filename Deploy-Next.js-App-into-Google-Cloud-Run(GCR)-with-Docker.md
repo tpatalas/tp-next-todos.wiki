@@ -1,20 +1,23 @@
-
 ## Table of Contents
 
 <!-- vim-markdown-toc GFM -->
 
-- [Before start](#before-start)
-- [Configure port setting](#configure-port-setting)
-- [Setup Google Cloud SDK with Brew](#setup-google-cloud-sdk-with-brew)
-- [Build Docker locally](#build-docker-locally)
-- [Get Google Cloud Platform's project ID](#get-google-cloud-platforms-project-id)
-- [Deploy to Google Cloud Run](#deploy-to-google-cloud-run)
-- [Deploy the pushed image to Cloud Run](#deploy-the-pushed-image-to-cloud-run)
+- [Deploy Next.js App into Google Cloud Run (GCR) with Docker is the line number 1](#deploy-nextjs-app-into-google-cloud-run-gcr-with-docker-is-the-line-number-1)
+  - [Before start](#before-start)
+  - [Configure port setting](#configure-port-setting)
+  - [Setup Google Cloud SDK with Brew](#setup-google-cloud-sdk-with-brew)
+  - [Build Docker locally](#build-docker-locally)
+  - [Get Google Cloud Platform's project ID](#get-google-cloud-platforms-project-id)
+  - [Deploy to Google Cloud Run](#deploy-to-google-cloud-run)
+  - [Deploy the pushed image to Cloud Run manually](#deploy-the-pushed-image-to-cloud-run-manually)
+  - [Deploy the pushed image to Cloud Run automatically](#deploy-the-pushed-image-to-cloud-run-automatically)
 
 <!-- vim-markdown-toc -->
 
-> References:
->
+> References:Fix the typo, spells, grammar, or any other issue. Then show me the fixes with the explanation with the line number.
+
+# Deploy Next.js App into Google Cloud Run (GCR) with Docker is the line number 1
+
 > [Create a Front App immediately with Next.js on Google Cloud Run](https://itnext.io/create-a-front-app-immediately-with-next-js-on-google-cloud-run-d0cfde795ce3)
 
 ## Before start
@@ -163,21 +166,104 @@ gcloud config get-value project
 docker push gcr.io/this-is-my-project-ID/example-project:latest
 ```
 
-## Deploy the pushed image to Cloud Run
+## Deploy the pushed image to Cloud Run manually
 
-> Checkout regions and zone of GCP
->
+> Checkout regions and zone of GCP \
 > [GCP Regions and zones](https://cloud.google.com/compute/docs/regions-zones)
+> VPC Connector: [Check Troubleshooting for how to create VPC Connector](https://github.com/tpAtalas/tp-next-todos/wiki/Troubleshooting-Google-Cloud-Run#connection-issue-with-mongodb-atlas-serverless-tier-and-freeshared-tier-and-google-cloud-run)\
+> Google Secrets Manager: [How to create Google Secret Manager](https://github.com/tpAtalas/tp-next-todos/wiki/Manage-sensitive-information-to-Google-Cloud-Secret-Manager)
+
+1. Run Deploy (Choose the applicable one of commands below)
+
+> VPC Connector: [Check Troubleshooting for how to create VPC Connector](https://github.com/tpAtalas/tp-next-todos/wiki/Troubleshooting-Google-Cloud-Run#connection-issue-with-mongodb-atlas-serverless-tier-and-freeshared-tier-and-google-cloud-run)\
+> Google Secrets Manager: [How to create Google Secret Manager](https://github.com/tpAtalas/tp-next-todos/wiki/Manage-sensitive-information-to-Google-Cloud-Secret-Manager)
+
+- Without Static IP & VPC connector
 
 ```bash
 # deploy to GCR
 # gcloud run deploy --image gcr-io/[project ID]/[docker-image tag] --project [project ID] platform managed --region [region such as us-central1]--image --allow-unauthenticated
 
-gcloud run deploy --image gcr.io/this-is-my-project-ID/example-project:latest --project this-is-my-project-ID --platform managed --region us-central1 --allow-unauthenticated
+gcloud run deploy \
+  --image gcr.io/this-is-my-project-ID/example-project:latest \
+  --project this-is-my-project-ID \
+  --platform managed \
+  --region us-central1 \
+  --allow-unauthenticated
+```
 
-# enter service name if asked.
+- If you have static IP & VPC connector & Secret from Google Secret Manager
+
+```bash
+gcloud run deploy \
+  --image gcr.io/this-is-my-project-ID/example-project:latest \
+  --project this-is-my-project-ID \
+  --platform managed \
+  --region us-central1 \
+  --allow-unauthenticated \
+  --vpc-connector=example-connector \
+  --region=us-central1 \
+  --vpc-egress=all-traffic \
+  --update-secrets MONGODB_URI=example-secrets:latest
+```
+
+2. Enter service name
+
+```bash
 # new service will be created as shown below
 example-project-app01
-
 # login if asked
+```
+
+## Deploy the pushed image to Cloud Run automatically
+
+> For More information:
+>
+> - GCP Regions and zones: [GCP Regions and zones](https://cloud.google.com/compute/docs/regions-zones)
+> - VPC Connector: [Check Troubleshooting for how to create VPC Connector](https://github.com/tpAtalas/tp-next-todos/wiki/Troubleshooting-Google-Cloud-Run#connection-issue-with-mongodb-atlas-serverless-tier-and-freeshared-tier-and-google-cloud-run)
+> - Google Secrets Manager: [How to create Google Secret Manager](https://github.com/tpAtalas/tp-next-todos/wiki/Manage-sensitive-information-to-Google-Cloud-Secret-Manager)
+
+1. Create `.env.local` file at root if you do not have one.
+
+> Note: make sure to list the `.env.local` to `.gitignore`.
+
+2. Defined the following Environment Variable.
+
+```bash
+# SERVICE_NAME=[Your app name running on the ]
+# IMAGE_NAME=[Your docker image name]
+# IMAGE_TAG=[Your docker image tag]
+# GCP_PROJECT_ID=[project ID of Google Cloud Platform]
+# DEPLOY_REGION=[region of deployment app on Google Cloud Run]
+#
+# Envrionment Variable shown below are optional and only works when they are set
+# on Google Cloud Platform. Deploy.sh will ignore if values are not provided.
+#
+# VPC_CONNECTOR=[Your VPC Connector]
+# VPC_REGION=[Your VPC Connector region]
+# SECRET_ENVIRONMENT_VARIABLE_[Name]=[Environment Variable Name]
+# SECRET_NAME_[Name]=[Google Secret name]
+
+# example
+SERVICE_NAME=example-service-name
+IMAGE_NAME=example-project
+IMAGE_TAG=latest
+GCP_PROJECT_ID=my-project-id
+DEPLOY_REGION=us-central1
+VPC_CONNECTOR=example-vpc-connector
+VPC_REGION=us-central1
+SECRET_ENVIRONMENT_VARIABLE_MONGODB=MONGODB_KEY
+SECRET_NAME_MONGODB=MONGODB_KEY
+```
+
+3. [optional] Login to Google Cloud Platform if necessary
+
+```bash
+gcloud auth login
+```
+
+4. Run deployment
+
+```bash
+sh deploy.sh
 ```
