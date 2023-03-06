@@ -4,6 +4,7 @@
 
 - [Connection issue with MongoDB Atlas (Dedicated Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-dedicated-tier-and-google-cloud-run)
 - [Connection issue with MongoDB Atlas (Serverless Tier and Free/Shared Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-serverless-tier-and-freeshared-tier-and-google-cloud-run)
+- [Environment Variables defined within Google Cloud Run are not available](#environment-variables-defined-within-google-cloud-run-are-not-available)
 
 <!-- vim-markdown-toc -->
 
@@ -13,7 +14,7 @@
 > `0.0.0.0/0` to the `Network Access`, but this may pose the security issue and is not
 > the recommended solution.
 
-- Issue
+**Issue**
 
 Google Cloud Run is unable to connect to MongoDB.
 
@@ -21,14 +22,14 @@ Google Cloud Run is unable to connect to MongoDB.
 >
 > MongoNetworkError: connection 1 to 22.199.200.204:27017 closed
 
-- Cause
+**Cause**
 
 MongoDB Atlas does not allow the Network Access to the database. The CloudRun
 as serverless service does not have static IP address, but only dynamic IP
 address unless static IP is assigned through another Load Balancing or VPC
 Connector.
 
-- Solution
+**Solution**
 
 _VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on MongoDB Atlas_
 
@@ -74,7 +75,7 @@ Name`, and `Atlas CIDR` for next steps.
 
 > Note: This method causes the cost besides to the Google Cloud Run
 
-- Issue
+**Issue**
 
 Google Cloud Run is unable to connect to MongoDB.
 
@@ -82,12 +83,12 @@ Google Cloud Run is unable to connect to MongoDB.
 >
 > MongoNetworkError: connection 1 to 22.199.200.204:27017 closed
 
-- Cause
+**Cause**
 
 The Cause is still same as above that 3 MongoDB Atlas does not allow the network
 access.
 
-- Solution
+**Solution**
 
 > More Info: [Static Outbound IP to CloudRun](https://cloud.google.com/run/docs/configuring/static-outbound-ip)
 
@@ -176,3 +177,66 @@ gcloud run deploy example-service-name \
 2. Go to `Network Access` > `IP Access List` > Click `ADD IP ADDRESS`.
 3. Add IP address you have assigned from Google Cloud Platform, which can be
    found under `VPC network` > `IP addresses`, and then click `Confirm`.
+
+## Environment Variables defined within Google Cloud Run are not available
+
+**Issue**
+
+After deploying to Google Cloud Run, the environment variables that must be
+publicly available, or accessible within client, are returning undefined.
+
+**Cause**
+
+Environment variables defined within Google Cloud Run are only available during
+the runtime, but not build time. Next.js may require some values from environment
+variables during the build process. If it does, this may cause the undefined
+environment variables after deploying to Google Cloud Run because the
+value cannot be accessed during the build time.
+
+**Solution**
+
+This issue can be resolved by implementing built-time substitution of
+environment variables.
+
+1. Go to `Dockerfile`.
+2. Add the substitution.
+
+> Build-time substitution environment variable holds the value during the build-time
+> then insert the actual environment variable values defined within Google Cloud Run
+> during the deployment phase.
+
+```bash
+...
+# Built-time substitution
+# add prefix BUILD_
+ARG BUILD_IMAGE_DOMAIN
+
+# IMAGE_DOMAIN is the actual environment variable that is required during the
+# the build-time
+ENV IMAGE_DOMAIN $BUILD_IMAGE_DOMAIN
+...
+```
+
+3. Add the build flag on the docker build command.
+
+```bash
+# IMAGE_DOMAIN is the environment variable defined within Google Cloud Run
+docker build --build-arg BUILD_IMAGE_DOMAIN=$IMAGE_DOMAIN -t example-project:latest
+```
+
+4. [Optional] Semi-automate the process.
+
+> This process is automated with `deploy.sh` as long as `GCR_` prefix is
+> added.
+
+> Although It is still manual to define the build-time environment variable within
+> Dockerfile, `deploy.sh` will automatically pick up the environment variables
+> with prefix `GCR_` and add them into Google Cloud Run's environment variable,
+> but also make them available during the build-time
+
+```bash
+# ARG BUILD_IMAGE_DOMAIN
+# ENV IMAGE_DOMAIN $BUILD_IMAGE_DOMAIN
+ARG BUILD_IMAGE_DOMAIN
+ENV GCR_IMAGE_DOMAIN $BUILD_IMAGE_DOMAIN
+```
