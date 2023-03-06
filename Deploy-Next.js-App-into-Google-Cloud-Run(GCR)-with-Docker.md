@@ -2,7 +2,7 @@
 
 <!-- vim-markdown-toc GFM -->
 
-- [Deploy Next.js App into Google Cloud Run (GCR) with Docker is the line number 1](#deploy-nextjs-app-into-google-cloud-run-gcr-with-docker-is-the-line-number-1)
+- [Deploy Next.js App into Google Cloud Run (GCR) with Docker](#deploy-nextjs-app-into-google-cloud-run-gcr-with-docker)
   - [Before start](#before-start)
   - [Configure port setting](#configure-port-setting)
   - [Setup Google Cloud SDK with Brew](#setup-google-cloud-sdk-with-brew)
@@ -16,7 +16,7 @@
 
 > References:Fix the typo, spells, grammar, or any other issue. Then show me the fixes with the explanation with the line number.
 
-# Deploy Next.js App into Google Cloud Run (GCR) with Docker is the line number 1
+# Deploy Next.js App into Google Cloud Run (GCR) with Docker
 
 > [Create a Front App immediately with Next.js on Google Cloud Run](https://itnext.io/create-a-front-app-immediately-with-next-js-on-google-cloud-run-d0cfde795ce3)
 
@@ -26,7 +26,7 @@
 
 > prerequisite:
 >
-> 1. Next.js app with Dockerfiles
+> 1. Next.js app with DockerFiles
 > 2. Google Cloud Platform Account [Google Cloud Platform](https://cloud.google.com/)
 > 3. Docker [brew docker](https://formulae.brew.sh/formula/docker)
 
@@ -52,7 +52,7 @@ FROM --platform=linux/amd64 node:18-alpine AS deps
 > More Info: [How to install and enable buildx](https://docs.docker.com/build/install-buildx/)
 
 ```bash
-# if using Docker Deskop set true on experimental
+# if using Docker Desktop set true on experimental
 ...
 },
   "experimental": true,
@@ -81,7 +81,7 @@ FROM --platform=linux/amd64 node:18-alpine AS deps
 > # PORT=8080 yarn start
 > npm run start -p 8080
 >
-> # run Docker bulid
+> # run Docker build
 > docker run -e PORT=8080 -p 3000:8080 next-app
 > ```
 
@@ -153,7 +153,7 @@ gcloud auth login
 ```
 
 ```bash
-# chnage project ID if necssary
+# change project ID if necessary
 gcloud config set project [PROJECT_ID]
 # check the current project ID
 gcloud config get-value project
@@ -236,7 +236,7 @@ example-project-app01
 # GCP_PROJECT_ID=[project ID of Google Cloud Platform]
 # DEPLOY_REGION=[region of deployment app on Google Cloud Run]
 #
-# Envrionment Variable shown below are optional and only works when they are set
+# Environment Variable shown below are optional and only works when they are set
 # on Google Cloud Platform. Deploy.sh will ignore if values are not provided.
 #
 # VPC_CONNECTOR=[Your VPC Connector]
