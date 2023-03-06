@@ -195,24 +195,24 @@ value cannot be accessed during the build time.
 
 **Solution**
 
-This issue can be resolved by implementing built-time substitution of
+This issue can be resolved by implementing build time substitution of
 environment variables.
 
 1. Go to `Dockerfile`.
 2. Add the substitution.
 
-> Build-time substitution environment variable holds the value during the build-time
+> Build time substitution environment variable holds the value during the build time
 > then insert the actual environment variable values defined within Google Cloud Run
 > during the deployment phase.
 
 ```bash
 ...
-# Built-time substitution
+# Build time substitution
 # add prefix BUILD_
 ARG BUILD_IMAGE_DOMAIN
 
 # IMAGE_DOMAIN is the actual environment variable that is required during the
-# the build-time
+# the build time
 ENV IMAGE_DOMAIN $BUILD_IMAGE_DOMAIN
 ...
 ```
@@ -229,10 +229,10 @@ docker build --build-arg BUILD_IMAGE_DOMAIN=$IMAGE_DOMAIN -t example-project:lat
 > This process is automated with `deploy.sh` as long as `GCR_` prefix is
 > added.
 
-> Although It is still manual to define the build-time environment variable within
+> Although It is still manual to define the build time environment variable within
 > Dockerfile, `deploy.sh` will automatically pick up the environment variables
 > with prefix `GCR_` and add them into Google Cloud Run's environment variable,
-> but also make them available during the build-time
+> but also make them available during the build time
 
 ```bash
 # ARG BUILD_IMAGE_DOMAIN
