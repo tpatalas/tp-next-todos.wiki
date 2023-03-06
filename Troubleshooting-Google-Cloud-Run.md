@@ -1,14 +1,9 @@
+## Table of Contents
 
 <!-- vim-markdown-toc GFM -->
 
 - [Connection issue with MongoDB Atlas (Dedicated Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-dedicated-tier-and-google-cloud-run)
-  - [Issue](#issue)
-  - [Cause](#cause)
-  - [Solution](#solution)
 - [Connection issue with MongoDB Atlas (Serverless Tier and Free/Shared Tier) and Google Cloud Run](#connection-issue-with-mongodb-atlas-serverless-tier-and-freeshared-tier-and-google-cloud-run)
-  - [Issue](#issue-1)
-  - [Cause](#cause-1)
-  - [Solution](#solution-1)
 
 <!-- vim-markdown-toc -->
 
@@ -18,7 +13,7 @@
 > `0.0.0.0/0` to the `Network Access`, but this may pose the security issue and is not
 > the recommended solution.
 
-### Issue
+- Issue
 
 Google Cloud Run is unable to connect to MongoDB.
 
@@ -26,14 +21,14 @@ Google Cloud Run is unable to connect to MongoDB.
 >
 > MongoNetworkError: connection 1 to 22.199.200.204:27017 closed
 
-### Cause
+- Cause
 
 MongoDB Atlas does not allow the Network Access to the database. The CloudRun
 as serverless service does not have static IP address, but only dynamic IP
 address unless static IP is assigned through another Load Balancing or VPC
 Connector.
 
-### Solution
+- Solution
 
 _VPC peering between Google Cloud Platform and MongoDB Atlas and whitelist IP on MongoDB Atlas_
 
@@ -56,13 +51,13 @@ Name`, and `Atlas CIDR` for next steps.
 
 **Initiate Peering in Google Cloud Platform**
 
-1. Go to [Google Cloud Console Network Peering](https://console.cloud.google.com/networking/peering) or `Google Cloud` > `VPC netowkr` > `VPC network peering`.
+1. Go to [Google Cloud Console Network Peering](https://console.cloud.google.com/networking/peering) or `Google Cloud` > `VPC network` > `VPC network peering`.
 2. Click `CREATE CONNECTION` > `CONTINUE`.
 3. Name the peering connection on Name input, such as `mongodb-atlas-peering`,
    on the `Name`.
 4. Select `default` on the dropdown of `Your VPC network`.
 5. Select `In another project` on `Peered VPC network`.
-6. Enter `Project ID` with `Atals GCP Project ID`, which you have copied from 'Initial Peering in
+6. Enter `Project ID` with `Atlas GCP Project ID`, which you have copied from 'Initial Peering in
    MongoDB Atlas'.
 7. Enter `VPC network name` with `Atlas VPC Name`, which is also copied from
    previous steps.
@@ -79,7 +74,7 @@ Name`, and `Atlas CIDR` for next steps.
 
 > Note: This method causes the cost besides to the Google Cloud Run
 
-### Issue
+- Issue
 
 Google Cloud Run is unable to connect to MongoDB.
 
@@ -87,12 +82,12 @@ Google Cloud Run is unable to connect to MongoDB.
 >
 > MongoNetworkError: connection 1 to 22.199.200.204:27017 closed
 
-### Cause
+- Cause
 
 The Cause is still same as above that 3 MongoDB Atlas does not allow the network
 access.
 
-### Solution
+- Solution
 
 > More Info: [Static Outbound IP to CloudRun](https://cloud.google.com/run/docs/configuring/static-outbound-ip)
 
@@ -101,7 +96,7 @@ must be assigned to CloudRun through VPC connector.
 
 **Assign Static IP to CloudRun**
 
-1. Create a subnetwork
+1. Create a sub-network
 
 ```bash
 #gcloud compute networks subnets create SUBNET_NAME \
