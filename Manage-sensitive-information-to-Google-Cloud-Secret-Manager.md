@@ -1,4 +1,3 @@
-
 > Secret Manager allows you to store, manage, and access secrets as binary blobs or text strings. With the appropriate permissions, you can view the contents of the secret.
 >
 > More Info: [Secret Manager conceptual overview](https://cloud.google.com/secret-manager/docs/overview)
